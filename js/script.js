@@ -144,12 +144,12 @@ function taskTemplate(task) {
         <div class="task-text">${escapeHTML(task.text)}</div>
         <div class="task-info">
           <span class="priority priority-${task.priority}">${capitalize(task.priority)}</span>
-          ${due ? `<span>${due}</span>` : ""}
+            ${due ? `<span class="due-tag">${due}</span>` : ""}
           <span>Created: ${formatCreated(task.createdAt)}</span>
         </div>
       </div>
       <div class="task-actions">
-        <button data-action="toggle">${task.completed ? "Undo" : "Done"}</button>
+        <button class="done-btn" data-action="toggle">${task.completed ? "Undo" : "Done"}</button>
         <button class="edit-btn" data-action="edit">Edit</button>
         <button class="delete-btn" data-action="delete">Delete</button>
       </div>
