@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Tasks</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Top bar -->
+  <header class="topbar">
+    <h1>My Tasks</h1>
+    <div class="top-actions">
+      <button id="notepad-btn" class="notepad-btn">Notepad</button>
+      <button id="theme-toggle" class="theme-switch" aria-label="Toggle dark mode" aria-pressed="false">
+        <span class="icon sun">🔆</span>
+        <span class="icon moon">🌙</span>
+        <span class="knob"></span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Task input box -->
+    <section class="task-box">
+      <form id="task-form">
+        <div class="box-header">
+          <span>New Task</span>
+          <button type="submit" class="add-btn">+ Add Task</button>
+        </div>
+
+        <textarea id="task-input" rows="3" placeholder="What do you need to do?"></textarea>
+
+        <div class="task-meta">
+          <input type="date" id="due-date" title="Due date (optional)">
+          <input type="time" id="due-time" title="Due time (optional)">
+          <select id="priority">
+            <option value="low">Low</option>
+            <option value="medium" selected>Medium</option>
+            <option value="high">High</option>
+          </select>
+        </div>
+      </form>
+    </section>
+
+    <!-- Filter buttons -->
+    <div class="filter-bar">
+      <button class="filter-pill active-pill" data-filter="active">
+        Active <span id="count-active">0</span>
+      </button>
+      <button class="filter-pill completed-pill" data-filter="completed">
+        Completed <span id="count-completed">0</span>
+      </button>
+      <button class="filter-pill all-pill" data-filter="all">
+        All <span id="count-all">0</span>
+      </button>
+    </div>
+
+    <!-- Due date sub-filters (shown when Active is clicked) -->
+    <div id="due-filters" class="due-filters hidden">
+      <button class="due-btn active-due" data-due="all">All Active</button>
+      <button class="due-btn" data-due="today">Due Today</button>
+      <button class="due-btn" data-due="tomorrow">Due Tomorrow</button>
+      <button class="due-btn" data-due="week">Due This Week</button>
+    </div>
+
+    <!-- Task list -->
+    <ul id="task-list" class="task-list"></ul>
+    <p id="empty-msg" class="empty-msg">No tasks here yet.</p>
+
+  </main>
+
+  <!-- Notepad panel -->
+  <div id="notepad" class="notepad hidden">
+    <div class="notepad-card">
+      <div class="notepad-header">
+        <h2>Notepad</h2>
+        <div>
+          <span id="notepad-status">Saved</span>
+          <button id="notepad-close" class="close-btn">Close</button>
+        </div>
+      </div>
+      <textarea id="notepad-text" placeholder="Write your notes here..."></textarea>
+    </div>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
